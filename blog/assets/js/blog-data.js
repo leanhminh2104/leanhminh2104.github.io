@@ -247,7 +247,7 @@ window.BLOG_DATA = {
             delaySeconds: 3,            // Xuất hiện sau khi người dùng vào trang 3 giây (trải nghiệm mượt)
             bannerId: null,             // null = Tự động xoay vòng ngẫu nhiên từ banners; Hoặc điền id cụ thể
             forceRedirect: true,        // BẮT BUỘC: Bấm bất kỳ đâu (nút đóng, backdrop, card) đều mở link affiliate sang trang mới
-            redirectUrl: ""             // Link affiliate riêng (nếu để trống sẽ tự lấy link của banner đang hiển thị)
+            redirectUrl: "https://vt.tiktok.com/ZS9fX5HY5rc6E-xGQkf/"             // Link affiliate riêng (nếu để trống sẽ tự lấy link của banner đang hiển thị)
         },
 
         // ============================================================
