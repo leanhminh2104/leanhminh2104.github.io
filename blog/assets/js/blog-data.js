@@ -259,7 +259,7 @@ window.BLOG_DATA = {
             enabled: true,              // Bật/Tắt hiển thị popup nổi (true / false)
             intervalMinutes: 30,        // 30 phút hiển thị 1 lần (lưu trữ theo LocalStorage)
             delaySeconds: 8,            // Xuất hiện sau khi người dùng vào trang 8 giây, tránh che nội dung ngay khi vừa mở
-            bannerId: "tiktok-ao-khoac-gio", // Popup luôn hiện đúng sản phẩm của link affiliate TikTok bên dưới
+            bannerId: null, // null = popup xoay vòng ngẫu nhiên các sản phẩm affiliate có slot "popup" (nhiều link càng tốt)
             forceRedirect: false,       // Nút đóng/bỏ qua/backdrop chỉ đóng popup; chỉ CTA mới mở link affiliate
             redirectUrl: ""             // Để trống: CTA dùng link của banner tiktok-ao-khoac-gio
         },
@@ -397,6 +397,22 @@ window.BLOG_DATA = {
                 icon: "fa-tiktok",
                 accentColor: "#00f2fe",
                 tags: ["tiktok", "ao khoac", "thoi trang", "shopping"]
+            },
+            {
+                id: "tiktok-gia-do-man-hinh",
+                platform: "tiktok",
+                slot: ["popup", "sidebar", "article-bottom", "feed"],
+                badge: "Quảng cáo · TikTok Shop",
+                title: "Giá Đỡ Màn Hình & Laptop Gắn Bàn NB F80 + FP2 (17–30 Inch)",
+                desc: "Arm màn hình gắn bàn cho màn 17–30 inch kèm khay laptop FP2, shop Bảo Minh Hà Nội. Bấm để xem giá hiện tại trên TikTok Shop.",
+                price: "549.050₫",
+                originalPrice: "800.000₫",
+                discount: "-31%",
+                ctaText: "Mua Trên TikTok Shop",
+                link: "https://vt.tiktok.com/ZS9askgattDoK-HrGr7/",
+                icon: "fa-tiktok",
+                accentColor: "#00f2fe",
+                tags: ["tiktok", "gia do man hinh", "laptop", "setup", "shopping"]
             },
             // 5. TIẾP THỊ LIÊN KẾT SHOPEE (mẫu: điền link affiliate thật + giá thật,
             //    rồi bật platforms.shopee.enabled ở trên thì mới hiện)
