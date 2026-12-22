@@ -2934,6 +2934,8 @@ h1, h2, h3, h4, h5, h6 {
     position: relative;
     width: 100%;
     max-width: 580px;
+    max-height: calc(100dvh - 2.5rem);
+    overflow-y: auto;
     background: linear-gradient(145deg, rgba(24, 14, 42, 0.97) 0%, rgba(12, 7, 22, 0.98) 100%);
     border: 1px solid rgba(168, 85, 247, 0.45);
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(168, 85, 247, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.25);
@@ -3026,8 +3028,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .ad-popup-close-btn {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.09);
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -3174,14 +3177,29 @@ h1, h2, h3, h4, h5, h6 {
     background: none;
     border: none;
     color: var(--text-dim);
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     cursor: pointer;
     text-align: center;
     padding: 0.25rem;
+    min-height: 44px;
     transition: color 0.2s;
 }
 .ad-popup-dismiss-text:hover {
     color: var(--text-muted);
+}
+
+.ad-popup-disclosure,
+.ad-card-disclosure {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--text-dim);
+    text-align: center;
+    margin: 0;
+}
+
+.ad-card-disclosure {
+    text-align: left;
+    margin-top: 0.45rem;
 }
 
 @keyframes popupEntry {
@@ -3199,9 +3217,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 480px) {
+    .blog-ad-popup-backdrop {
+        padding: 1rem;
+    }
     .ad-popup-card {
         padding: 1.25rem;
         border-radius: var(--radius-lg);
+        max-height: calc(100dvh - 2rem);
+    }
+    .ad-popup-badges {
+        flex-wrap: wrap;
+        gap: 0.4rem;
     }
     .ad-popup-body {
         gap: 0.85rem;

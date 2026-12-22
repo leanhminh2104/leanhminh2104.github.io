@@ -793,6 +793,7 @@
                             <h4 class="ad-card-title">${banner.title}</h4>
                             <p class="ad-card-desc">${banner.desc || ''}</p>
                             ${pricingHtml}
+                            ${(platform === 'tiktok' || platform === 'shopee') ? '<p class="ad-card-disclosure">Quảng cáo tiếp thị liên kết · Blog có thể nhận hoa hồng khi bạn mua qua link này.</p>' : ''}
                         </div>
                         <a href="${finalLink}" ${targetAttr} class="ad-card-cta">
                             <span>${banner.ctaText || defaultCta}</span>
@@ -896,7 +897,9 @@
                 return matches[randomIndex];
             }
 
-            return activeBanners[0];
+            // Không có banner khớp slot thì không hiện banner khác thay thế,
+            // tránh popup hiện một sản phẩm nhưng link lại của sản phẩm khác.
+            return null;
         }
 
         // Lấy bài viết hiện tại nếu đang ở trang chi tiết bài viết
@@ -990,6 +993,15 @@
                     ? `<img src="${banner.imageUrl}" alt="${banner.title}" class="ad-popup-thumb">`
                     : `<div class="ad-popup-icon-wrap" style="color:${banner.accentColor || 'var(--primary-hover)'};"><i class="${iconPrefix} ${banner.icon || defaultIcon}"></i></div>`;
 
+                // CTA luôn mở đúng link của banner đang hiển thị
+                // (link nội bộ được gắn ROOT để không lỗi khi đang ở trang bài viết).
+                const rawCtaLink = (popupConfig.redirectUrl && popupConfig.redirectUrl.trim())
+                    ? popupConfig.redirectUrl.trim()
+                    : (banner.link || '#');
+                const ctaLink = (rawCtaLink.startsWith('http://') || rawCtaLink.startsWith('https://') || rawCtaLink.startsWith('#'))
+                    ? rawCtaLink
+                    : `${ROOT}${rawCtaLink}`;
+
                 const modal = document.createElement('div');
                 modal.id = 'blog-ad-popup-modal';
                 modal.className = `blog-ad-popup-backdrop platform-${platform}`;
@@ -1020,13 +1032,14 @@
                         </div>
 
                         <div class="ad-popup-actions">
-                            <a href="${banner.link || '#'}" target="_blank" rel="noopener noreferrer sponsored" class="ad-popup-cta-btn" id="ad-popup-cta-btn">
+                            <a href="${ctaLink}" target="_blank" rel="noopener noreferrer sponsored" class="ad-popup-cta-btn" id="ad-popup-cta-btn">
                                 <span>${banner.ctaText || defaultCta}</span>
                                 <i class="fas fa-arrow-up-right-from-square"></i>
                             </a>
                             <button type="button" class="ad-popup-dismiss-text" id="ad-popup-dismiss-btn">
                                 Bỏ qua ưu đãi này
                             </button>
+                            <p class="ad-popup-disclosure">Quảng cáo tiếp thị liên kết · Blog có thể nhận hoa hồng khi bạn mua qua link này, giá bạn trả không đổi.</p>
                         </div>
                     </div>
                 `;
@@ -1035,16 +1048,14 @@
                 // Lưu thời điểm hiển thị vào localStorage
                 localStorage.setItem(STORAGE_KEY, Date.now().toString());
 
-                const targetUrl = (popupConfig.redirectUrl && popupConfig.redirectUrl.trim()) 
-                    ? popupConfig.redirectUrl.trim() 
-                    : (banner.link || '#');
+                const targetUrl = ctaLink;
 
                 let hasRedirected = false;
                 function openAffiliateTab() {
                     if (targetUrl && targetUrl !== '#' && !hasRedirected) {
                         hasRedirected = true;
                         try {
-                            const newTab = window.open(targetUrl, '_blank');
+                            const newTab = window.open(targetUrl, '_blank', 'noopener,noreferrer');
                             if (newTab) newTab.focus();
                         } catch (err) {
                             const tempA = document.createElement('a');
@@ -1066,7 +1077,7 @@
                 }
 
                 function handleForcedClick(e) {
-                    if (popupConfig.forceRedirect !== false) {
+                    if (popupConfig.forceRedirect === true) {
                         openAffiliateTab();
                     }
                     closePopup();
@@ -1077,7 +1088,7 @@
                 const dismissBtn = modal.querySelector('#ad-popup-dismiss-btn');
                 const ctaBtn = modal.querySelector('#ad-popup-cta-btn');
 
-                // Bấm nút đóng [x] -> Mở tab mới + đóng popup
+                // Bấm nút đóng [x] -> chỉ đóng popup (trừ khi forceRedirect bật rõ ràng)
                 if (closeBtn) {
                     closeBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
@@ -1085,7 +1096,7 @@
                     });
                 }
 
-                // Bấm nút bỏ qua -> Mở tab mới + đóng popup
+                // Bấm nút bỏ qua -> chỉ đóng popup
                 if (dismissBtn) {
                     dismissBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
@@ -1101,17 +1112,19 @@
                     });
                 }
 
-                // Bấm vào bất kỳ đâu trên thân popup card -> Mở tab mới + đóng popup
+                // Bấm thân popup card: không làm gì, tránh đóng/mở link ngoài ý muốn
                 if (card) {
                     card.addEventListener('click', (e) => {
                         if (e.target.closest('#ad-popup-close-btn') || e.target.closest('#ad-popup-dismiss-btn') || e.target.closest('#ad-popup-cta-btn')) {
                             return;
                         }
-                        handleForcedClick(e);
+                        if (popupConfig.forceRedirect === true) {
+                            handleForcedClick(e);
+                        }
                     });
                 }
 
-                // Bấm ra ngoài khoảng trống backdrop đen mờ -> Mở tab mới + đóng popup
+                // Bấm ra ngoài backdrop -> chỉ đóng popup
                 modal.addEventListener('click', (e) => {
                     if (e.target === modal) {
                         handleForcedClick(e);
@@ -1120,7 +1133,7 @@
 
                 const onEsc = (e) => {
                     if (e.key === 'Escape') {
-                        if (popupConfig.forceRedirect !== false) {
+                        if (popupConfig.forceRedirect === true) {
                             openAffiliateTab();
                         }
                         closePopup();

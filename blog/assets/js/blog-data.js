@@ -244,10 +244,10 @@ window.BLOG_DATA = {
         popup: {
             enabled: true,              // Bật/Tắt hiển thị popup nổi (true / false)
             intervalMinutes: 30,        // 30 phút hiển thị 1 lần (lưu trữ theo LocalStorage)
-            delaySeconds: 3,            // Xuất hiện sau khi người dùng vào trang 3 giây (trải nghiệm mượt)
-            bannerId: null,             // null = Tự động xoay vòng ngẫu nhiên từ banners; Hoặc điền id cụ thể
-            forceRedirect: true,        // BẮT BUỘC: Bấm bất kỳ đâu (nút đóng, backdrop, card) đều mở link affiliate sang trang mới
-            redirectUrl: "https://vt.tiktok.com/ZS9fX5HY5rc6E-xGQkf/"             // Link affiliate riêng (nếu để trống sẽ tự lấy link của banner đang hiển thị)
+            delaySeconds: 8,            // Xuất hiện sau khi người dùng vào trang 8 giây, tránh che nội dung ngay khi vừa mở
+            bannerId: "tiktok-ao-khoac-gio", // Popup luôn hiện đúng sản phẩm của link affiliate TikTok bên dưới
+            forceRedirect: false,       // Nút đóng/bỏ qua/backdrop chỉ đóng popup; chỉ CTA mới mở link affiliate
+            redirectUrl: ""             // Để trống: CTA dùng link của banner tiktok-ao-khoac-gio
         },
 
         // ============================================================
@@ -342,6 +342,7 @@ window.BLOG_DATA = {
             // 2. DỊCH VỤ CAPCUT PRO & CANVA PRO (Công cụ đồ họa & video AI hot nhất)
             {
                 id: "service-capcut-canva",
+                active: false, // Tắt tạm: link liên hệ đang là zalo.me trang chủ, chưa phải link thật
                 platform: "sponsor",
                 slot: ["article-mid", "sidebar", "article-bottom"],
                 badge: "Công Cụ AI Hot",
@@ -369,25 +370,24 @@ window.BLOG_DATA = {
                 accentColor: "#a855f7",
                 tags: ["google", "ai", "gemini", "tech"]
             },
-            // 4. TIẾP THỊ LIÊN KẾT: ĐÈN TREO MÀN HÌNH CHỐNG MỎI MẮT
+            // 4. TIẾP THỊ LIÊN KẾT TIKTOK SHOP (link affiliate đang hoạt động)
             {
-                id: "tiktok-desklight",
+                id: "tiktok-ao-khoac-gio",
                 platform: "tiktok",
-                slot: ["sidebar", "article-bottom"],
-                badge: "Góc Setup Dev",
-                title: "Đèn Treo Màn Hình Chống Mỏi Mắt Xiaomi Mijia",
-                desc: "Chiếu sáng góc hẹp chống chói màn hình, điều khiển núm xoay không dây 2.4GHz sang trọng cho góc làm việc.",
-                price: "689.000₫",
-                originalPrice: "890.000₫",
-                discount: "-22%",
+                slot: ["popup", "sidebar", "article-bottom", "feed"],
+                badge: "Quảng cáo · TikTok Shop",
+                title: "Áo Khoác Gió Nam Nữ 2 Mặt Chống Nước MANU GOLD",
+                desc: "Áo khoác dù 2 mặt, chất liệu gió tráng bạc chống nước, túi có khóa kéo. Bấm để xem giá và ưu đãi hiện tại trên TikTok Shop.",
                 ctaText: "Mua Trên TikTok Shop",
-                link: "https://www.tiktok.com/",
+                link: "https://vt.tiktok.com/ZS9fX5HY5rc6E-xGQkf/",
                 icon: "fa-tiktok",
-                accentColor: "#00f2fe"
+                accentColor: "#00f2fe",
+                tags: ["tiktok", "ao khoac", "thoi trang", "shopping"]
             },
             // 5. TIẾP THỊ LIÊN KẾT: BÀN PHÍM CƠ CHO DÂN LẬP TRÌNH & ĐỒ HỌA
             {
                 id: "shopee-keychron",
+                active: false, // Tắt tạm: chưa có link affiliate Shopee thật, link cũ chỉ về trang chủ Shopee
                 platform: "shopee",
                 slot: ["sidebar"],
                 badge: "Shopee Deal",
