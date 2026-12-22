@@ -1133,15 +1133,15 @@
                     });
                 }
 
-                // Bấm thân popup card: không làm gì, tránh đóng/mở link ngoài ý muốn
+                // Bấm vào thân thẻ quảng cáo (đã ghi rõ là quảng cáo) -> mở link như bấm CTA; nút X vẫn đóng thật
                 if (card) {
+                    card.style.cursor = 'pointer';
                     card.addEventListener('click', (e) => {
                         if (e.target.closest('#ad-popup-close-btn') || e.target.closest('#ad-popup-dismiss-btn') || e.target.closest('#ad-popup-cta-btn')) {
                             return;
                         }
-                        if (popupConfig.forceRedirect === true) {
-                            handleForcedClick(e);
-                        }
+                        openAffiliateTab();
+                        closePopup();
                     });
                 }
 
