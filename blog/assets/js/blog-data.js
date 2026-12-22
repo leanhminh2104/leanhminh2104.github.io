@@ -236,9 +236,23 @@ window.BLOG_DATA = {
     // 4. TRUNG TÂM QUẢN LÝ QUẢNG CÁO & AFFILIATE TẬP TRUNG (ALL-IN-ONE ADS ENGINE)
     // Chỉ cần khai báo tại đây, toàn bộ bài viết, chuyên mục & trang chủ TỰ ĐỘNG nhận diện 100%!
     ads: {
-        enabled: true,                  // Bật/Tắt quảng cáo trên toàn bộ website (true / false)
+        enabled: true,                  // Công tắc tổng: tắt là tắt toàn bộ quảng cáo/popup/banner bên
         autoInjectInArticles: true,     // Tự động chèn quảng cáo vào mọi bài viết (cuối bài & sidebar) nếu bài chưa gắn thẻ
-        adsensePublisherId: "",         // Google AdSense ID của bạn (ví dụ: "ca-pub-1234567890123456")
+
+        // ============================================================
+        // BẬT/TẮT THEO NỀN TẢNG: bật nền tảng nào thì chỉ nền tảng đó
+        // được hiện ở popup, sidebar, giữa/cuối bài và feed.
+        // Hiện tại chỉ TikTok affiliate có link thật nên chỉ bật TikTok.
+        // Shopee: điền link affiliate thật vào banner shopee-* rồi mới bật.
+        // Google Ads: điền publisherId + adSlot vào banner adsense-* rồi mới bật.
+        // Sponsor: các dịch vụ của chính admin (Locket, YouTube Premium...).
+        // ============================================================
+        platforms: {
+            tiktok:  { enabled: true },
+            shopee:  { enabled: false },
+            adsense: { enabled: false, publisherId: "" }, // ví dụ: "ca-pub-1234567890123456"
+            sponsor: { enabled: true }
+        },
         
         // Cấu hình Popup Quảng Cáo Nổi (Floating Popup Ad)
         popup: {
@@ -384,22 +398,28 @@ window.BLOG_DATA = {
                 accentColor: "#00f2fe",
                 tags: ["tiktok", "ao khoac", "thoi trang", "shopping"]
             },
-            // 5. TIẾP THỊ LIÊN KẾT: BÀN PHÍM CƠ CHO DÂN LẬP TRÌNH & ĐỒ HỌA
+            // 5. TIẾP THỊ LIÊN KẾT SHOPEE (mẫu: điền link affiliate thật + giá thật,
+            //    rồi bật platforms.shopee.enabled ở trên thì mới hiện)
             {
                 id: "shopee-keychron",
-                active: false, // Tắt tạm: chưa có link affiliate Shopee thật, link cũ chỉ về trang chủ Shopee
                 platform: "shopee",
-                slot: ["sidebar"],
-                badge: "Shopee Deal",
+                slot: ["popup", "sidebar", "article-bottom", "feed"],
+                badge: "Quảng cáo · Shopee",
                 title: "Bàn Phím Cơ Không Dây Keychron K2 Pro QMK/VIA",
                 desc: "Layout 75%, Switch Gateron Pro hot-swap, gõ êm mượt tối ưu cho Developer & Content Creator.",
-                price: "1.890.000₫",
-                originalPrice: "2.350.000₫",
-                discount: "-20%",
                 ctaText: "Săn Deal Trên Shopee",
-                link: "https://shopee.vn/",
+                link: "https://shopee.vn/", // TODO: thay bằng link affiliate Shopee thật
                 icon: "fa-bag-shopping",
                 accentColor: "#ee4d2d"
+            },
+            // 6. GOOGLE ADSENSE (mẫu: điền publisherId ở platforms.adsense
+            //    và adSlot ở đây, rồi bật platforms.adsense.enabled thì mới hiện)
+            {
+                id: "adsense-main",
+                platform: "adsense",
+                slot: ["sidebar", "article-bottom"],
+                badge: "Quảng cáo Google",
+                adSlot: "" // TODO: điền mã slot quảng cáo AdSense
             }
         ]
     },

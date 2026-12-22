@@ -639,11 +639,40 @@
     window.renderBlogAds = function () {
         if (!DATA.ads || !DATA.ads.enabled || !DATA.ads.banners || !DATA.ads.banners.length) return;
 
-        // 1. Tự động nạp thư viện Google AdSense nếu có cấu hình Publisher ID
-        if (DATA.ads.adsensePublisherId && !document.getElementById('adsense-core-script')) {
+        // Bật/tắt theo nền tảng (blog-data.js -> ads.platforms):
+        // TikTok bật thì dùng TikTok, Shopee bật thì dùng Shopee,
+        // Google Ads bật thì dùng AdSense, Sponsor là dịch vụ của admin.
+        const PLATFORMS = DATA.ads.platforms || {};
+        function platformEnabled(platform) {
+            const cfg = PLATFORMS[platform || 'sponsor'];
+            return !cfg || cfg.enabled !== false;
+        }
+        const adsensePublisherId = (PLATFORMS.adsense && PLATFORMS.adsense.publisherId)
+            || DATA.ads.adsensePublisherId || '';
+
+        // Link trang chủ chung chung là link mẫu chưa điền affiliate thật:
+        // không bao giờ hiện, kể cả khi nền tảng đã bật.
+        const PLACEHOLDER_LINKS = new Set([
+            'https://shopee.vn', 'https://shopee.vn/',
+            'https://www.tiktok.com', 'https://www.tiktok.com/',
+            'https://zalo.me', 'https://zalo.me/'
+        ]);
+        function isBannerUsable(banner) {
+            if (!banner || banner.active === false) return false;
+            const platform = banner.platform || 'sponsor';
+            if (!platformEnabled(platform)) return false;
+            if (banner.link && PLACEHOLDER_LINKS.has(banner.link.trim())) return false;
+            if (platform === 'adsense' && !(adsensePublisherId && banner.adSlot)) return false;
+            return true;
+        }
+
+        if (!DATA.ads.banners.some(isBannerUsable)) return;
+
+        // 1. Tự động nạp thư viện Google AdSense chỉ khi nền tảng adsense bật
+        if (platformEnabled('adsense') && adsensePublisherId && !document.getElementById('adsense-core-script')) {
             const adScript = document.createElement('script');
             adScript.id = 'adsense-core-script';
-            adScript.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${DATA.ads.adsensePublisherId}`;
+            adScript.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsensePublisherId}`;
             adScript.async = true;
             adScript.crossOrigin = 'anonymous';
             document.head.appendChild(adScript);
@@ -701,7 +730,7 @@
 
             // A. Quảng cáo Google AdSense
             if (platform === 'adsense') {
-                if (DATA.ads.adsensePublisherId) {
+                if (platformEnabled('adsense') && adsensePublisherId && banner.adSlot) {
                     setTimeout(() => {
                         try {
                             (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -712,7 +741,7 @@
                             <div class="ad-card-badge">${banner.badge || 'Quảng cáo Google'}</div>
                             <ins class="adsbygoogle"
                                 style="display:block"
-                                data-ad-client="${DATA.ads.adsensePublisherId}"
+                                data-ad-client="${adsensePublisherId}"
                                 data-ad-slot="${banner.adSlot || ''}"
                                 data-ad-format="auto"
                                 data-full-width-responsive="true"></ins>
@@ -861,11 +890,7 @@
 
         // 4. Lấy banner phù hợp theo Slot & Contextual Matching
         function pickBannerForSlot(slotName, adId = null, currentPost = null) {
-            const activeBanners = DATA.ads.banners.filter(b => {
-                if (b.active === false) return false;
-                if (b.platform === 'adsense' && !DATA.ads.adsensePublisherId) return false;
-                return true;
-            });
+            const activeBanners = DATA.ads.banners.filter(isBannerUsable);
             if (!activeBanners.length) return null;
 
             if (adId) {
@@ -929,7 +954,7 @@
         const sidebarSlot = document.getElementById('sidebar-ad-slot');
         if (sidebarSlot && !sidebarSlot.hasChildNodes()) {
             const sidebarBanner = pickBannerForSlot('sidebar', null, currentPost) || 
-                DATA.ads.banners.find(b => b.platform === 'sponsor' || b.platform === 'tiktok' || b.platform === 'shopee') || 
+                DATA.ads.banners.find(b => isBannerUsable(b) && (b.platform === 'sponsor' || b.platform === 'tiktok' || b.platform === 'shopee')) || 
                 DATA.ads.banners[0];
             if (sidebarBanner) {
                 sidebarSlot.innerHTML = buildAdCardHtml(sidebarBanner, true);
@@ -964,8 +989,8 @@
             }
             if (!banner) {
                 banner = pickBannerForSlot('popup') || 
-                         DATA.ads.banners.find(b => (b.platform === 'shopee' || b.platform === 'tiktok') && b.active !== false) || 
-                         DATA.ads.banners.find(b => b.active !== false);
+                         DATA.ads.banners.find(b => isBannerUsable(b) && (b.platform === 'shopee' || b.platform === 'tiktok')) || 
+                         DATA.ads.banners.find(b => isBannerUsable(b) && b.platform !== 'adsense' && b.platform !== 'html');
             }
             if (!banner) return;
 
@@ -1152,6 +1177,9 @@
     function initSideBanners() {
         try { sessionStorage.removeItem('blog_side_banners_dismissed'); } catch (_) {}
         const sideCfg = DATA.ads?.sideBanners;
+        if (!DATA.ads || DATA.ads.enabled === false) return;
+        const sponsorCfg = DATA.ads.platforms && DATA.ads.platforms.sponsor;
+        if (sponsorCfg && sponsorCfg.enabled === false) return;
         if (!sideCfg || sideCfg.enabled === false) return;
         const items = sideCfg.items;
         if (!Array.isArray(items) || items.length === 0) return;
