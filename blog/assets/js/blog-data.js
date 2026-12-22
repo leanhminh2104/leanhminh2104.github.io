@@ -88,7 +88,7 @@ window.BLOG_DATA = {
             tags: ["YouTube ReVanced", "Android", "Thủ thuật", "Chặn quảng cáo"],
             isNew: true,
             icon: "fa-brands fa-youtube",
-            cover: "tech/huong-dan-cai-youtube-revanced/images/banner-cover.jpg"
+            cover: "tech/huong-dan-cai-youtube-revanced/images/banner-cover.svg"
         },
         {
             id: "nang-locket-gold-shadowrocket",
