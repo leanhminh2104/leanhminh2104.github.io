@@ -970,12 +970,14 @@
             if (document.getElementById('blog-ad-popup-modal')) return;
 
             const STORAGE_KEY = 'blog_ad_popup_last_shown';
+            // Admin test popup ngay: mở trang kèm ?adtest=1 (bỏ qua chờ 30 phút, hiện sau 1 giây)
+            const isAdTest = new URLSearchParams(window.location.search).get('adtest') === '1';
             const intervalMinutes = typeof popupConfig.intervalMinutes === 'number' ? popupConfig.intervalMinutes : 30;
             const intervalMs = intervalMinutes * 60 * 1000;
             const now = Date.now();
             const lastShown = localStorage.getItem(STORAGE_KEY);
 
-            if (lastShown) {
+            if (lastShown && !isAdTest) {
                 const elapsed = now - parseInt(lastShown, 10);
                 if (!isNaN(elapsed) && elapsed < intervalMs) {
                     return; // Chưa đủ 30 phút kể từ lần hiển thị trước
@@ -994,7 +996,7 @@
             }
             if (!banner) return;
 
-            const delaySec = typeof popupConfig.delaySeconds === 'number' ? popupConfig.delaySeconds : 3;
+            const delaySec = isAdTest ? 1 : (typeof popupConfig.delaySeconds === 'number' ? popupConfig.delaySeconds : 3);
 
             setTimeout(() => {
                 if (document.getElementById('blog-ad-popup-modal')) return;
@@ -1070,8 +1072,8 @@
                 `;
 
                 document.body.appendChild(modal);
-                // Lưu thời điểm hiển thị vào localStorage
-                localStorage.setItem(STORAGE_KEY, Date.now().toString());
+                // Lưu thời điểm hiển thị vào localStorage (trừ lúc admin test bằng ?adtest=1)
+                if (!isAdTest) localStorage.setItem(STORAGE_KEY, Date.now().toString());
 
                 const targetUrl = ctaLink;
 
