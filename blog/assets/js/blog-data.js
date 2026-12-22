@@ -385,35 +385,6 @@ window.BLOG_DATA = {
                 tags: ["google", "ai", "gemini", "tech"]
             },
             // 4. TIẾP THỊ LIÊN KẾT TIKTOK SHOP (link affiliate đang hoạt động)
-            {
-                id: "tiktok-ao-khoac-gio",
-                platform: "tiktok",
-                slot: ["popup", "sidebar", "article-bottom", "feed"],
-                badge: "Quảng cáo · TikTok Shop",
-                title: "Áo Khoác Gió Nam Nữ 2 Mặt Chống Nước MANU GOLD",
-                desc: "Áo khoác dù 2 mặt, chất liệu gió tráng bạc chống nước, túi có khóa kéo. Bấm để xem giá và ưu đãi hiện tại trên TikTok Shop.",
-                ctaText: "Mua Trên TikTok Shop",
-                link: "https://vt.tiktok.com/ZS9fX5HY5rc6E-xGQkf/",
-                icon: "fa-tiktok",
-                accentColor: "#c084fc",
-                tags: ["tiktok", "ao khoac", "thoi trang", "shopping"]
-            },
-            {
-                id: "tiktok-gia-do-man-hinh",
-                platform: "tiktok",
-                slot: ["popup", "sidebar", "article-bottom", "feed"],
-                badge: "Quảng cáo · TikTok Shop",
-                title: "Giá Đỡ Màn Hình & Laptop Gắn Bàn NB F80 + FP2 (17–30 Inch)",
-                desc: "Arm màn hình gắn bàn cho màn 17–30 inch kèm khay laptop FP2, shop Bảo Minh Hà Nội. Bấm để xem giá hiện tại trên TikTok Shop.",
-                price: "549.050₫",
-                originalPrice: "800.000₫",
-                discount: "-31%",
-                ctaText: "Mua Trên TikTok Shop",
-                link: "https://vt.tiktok.com/ZS9askgattDoK-HrGr7/",
-                icon: "fa-tiktok",
-                accentColor: "#c084fc",
-                tags: ["tiktok", "gia do man hinh", "laptop", "setup", "shopping"]
-            },
             // 5. TIẾP THỊ LIÊN KẾT SHOPEE (mẫu: điền link affiliate thật + giá thật,
             //    rồi bật platforms.shopee.enabled ở trên thì mới hiện)
             {
