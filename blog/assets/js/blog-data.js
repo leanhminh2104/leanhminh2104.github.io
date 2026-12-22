@@ -366,7 +366,7 @@ window.BLOG_DATA = {
                 ctaText: "Nhận Ưu Đãi Ngay",
                 link: "https://zalo.me/", // Hoặc kênh liên hệ của Admin
                 icon: "fa-wand-magic-sparkles",
-                accentColor: "#00f2fe",
+                accentColor: "#c084fc",
                 tags: ["ai", "video", "design", "tech"]
             },
             // 3. ĐẶC QUYỀN GEMINI ADVANCED & GOOGLE ONE 18 THÁNG
@@ -395,7 +395,7 @@ window.BLOG_DATA = {
                 ctaText: "Mua Trên TikTok Shop",
                 link: "https://vt.tiktok.com/ZS9fX5HY5rc6E-xGQkf/",
                 icon: "fa-tiktok",
-                accentColor: "#00f2fe",
+                accentColor: "#c084fc",
                 tags: ["tiktok", "ao khoac", "thoi trang", "shopping"]
             },
             {
@@ -411,7 +411,7 @@ window.BLOG_DATA = {
                 ctaText: "Mua Trên TikTok Shop",
                 link: "https://vt.tiktok.com/ZS9askgattDoK-HrGr7/",
                 icon: "fa-tiktok",
-                accentColor: "#00f2fe",
+                accentColor: "#c084fc",
                 tags: ["tiktok", "gia do man hinh", "laptop", "setup", "shopping"]
             },
             // 5. TIẾP THỊ LIÊN KẾT SHOPEE (mẫu: điền link affiliate thật + giá thật,
