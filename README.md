@@ -66,6 +66,7 @@ Repository áp dụng các nguyên tắc bảo mật nghiêm ngặt:
 ### 📝 Bài viết mới nhất trên Blog
 
 <!-- BLOG-POSTS-START -->
+- [Hướng Dẫn Cài YouTube ReVanced Không Root Bằng ReVanced Manager: Chặn Quảng Cáo, Phát Nền & Setup Chuẩn 2026 🚀](https://leanhminh2104.github.io/blog/tech/huong-dan-cai-youtube-revanced/) — *2026-12-22* `Công nghệ` (8 phút)
 - [Nâng Locket Gold Bằng Shadowrocket Miễn Phí: Hướng Dẫn 7 Bước Kèm DNS Chống Thu Hồi 💛](https://leanhminh2104.github.io/blog/tech/nang-locket-gold-shadowrocket/) — *2026-11-01* `Công nghệ` (undefined)
 - [Nâng Cấp Locket Gold Qua DNS Giá Rẻ: Đổi Theme, Icon, Up Video & Full Chú Thích 💛](https://leanhminh2104.github.io/blog/tech/nang-locket-gold-dns/) — *2026-10-13* `Công nghệ` (undefined)
 - [Hướng Dẫn Rời Nhóm Gia Đình & Xóa Nhóm Google Family Chi Tiết 👨‍👩‍👧‍👦](https://leanhminh2104.github.io/blog/tech/huong-dan-roi-nhom-gia-dinh-google-family/) — *2026-10-13* `Công nghệ` (undefined)
