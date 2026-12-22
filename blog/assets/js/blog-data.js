@@ -75,6 +75,22 @@ window.BLOG_DATA = {
     // 3. Cơ sở dữ liệu bài viết (Tự động cấp dữ liệu cho Search, Menu, Danh sách, Gợi ý)
     posts: [
         {
+            id: "huong-dan-cai-youtube-revanced",
+            title: "Hướng Dẫn Cài YouTube ReVanced Không Root Bằng ReVanced Manager: Chặn Quảng Cáo, Phát Nền & Setup Chuẩn 2026 🚀",
+            slug: "huong-dan-cai-youtube-revanced",
+            category: "tech",
+            categoryName: "Công nghệ",
+            path: "tech/huong-dan-cai-youtube-revanced/",
+            date: "2026-12-22",
+            formattedDate: "Hôm nay",
+            readTime: "8 phút",
+            excerpt: "Hướng dẫn tự cài YouTube ReVanced chính thức bằng ReVanced Manager + GmsCore, không root: chặn quảng cáo, SponsorBlock, phát nền, kèm bộ cấu hình setup sẵn.",
+            tags: ["YouTube ReVanced", "Android", "Thủ thuật", "Chặn quảng cáo"],
+            isNew: true,
+            icon: "fa-brands fa-youtube",
+            cover: "tech/huong-dan-cai-youtube-revanced/images/banner-cover.jpg"
+        },
+        {
             id: "nang-locket-gold-shadowrocket",
             title: "Nâng Locket Gold Bằng Shadowrocket Miễn Phí: Hướng Dẫn 7 Bước Kèm DNS Chống Thu Hồi 💛",
             slug: "nang-locket-gold-shadowrocket",

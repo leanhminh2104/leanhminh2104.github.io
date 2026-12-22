@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=yes">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#06070a">
+
+    <!-- ============================================================
+         1. CHỈNH SỬA THÔNG TIN BÀI VIẾT TẠI ĐÂY (SEO & META)
+         ============================================================ -->
+    <meta name="description" content="Hướng dẫn tự cài YouTube ReVanced chính thức bằng ReVanced Manager + GmsCore, không root: chặn quảng cáo, SponsorBlock, phát nền, kèm bộ cấu hình setup sẵn.">
+    <meta name="author" content="Lê Anh Minh">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Hướng Dẫn Cài YouTube ReVanced Không Root Bằng ReVanced Manager: Chặn Quảng Cáo, Phát Nền & Setup Chuẩn 2026 🚀">
+    <meta property="og:description" content="Hướng dẫn tự cài YouTube ReVanced chính thức bằng ReVanced Manager + GmsCore, không root: chặn quảng cáo, SponsorBlock, phát nền, kèm bộ cấu hình setup sẵn.">
+    <meta property="og:image" content="./images/banner-cover.jpg">
+    <title>Hướng Dẫn Cài YouTube ReVanced Không Root Bằng ReVanced Manager: Chặn Quảng Cáo, Phát Nền & Setup Chuẩn 2026 🚀 — Lê Anh Minh Blog</title>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS dùng chung cho toàn bộ Blog -->
+    <link rel="stylesheet" href="../../assets/css/blog.css?v=20261222f">
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- Stars Background -->
+<div class="stars-bg-container">
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+</div>
+
+<!-- TOPBAR / HEADER (Tự động nạp từ components.js) -->
+<div id="site-header"></div>
+
+<!-- MAIN CONTENT -->
+<main class="blog-main">
+    <div class="blog-container">
+
+        <!-- ========================================================
+             2. BREADCRUMB
+             ======================================================== -->
+        <nav class="breadcrumb animate-up" aria-label="Breadcrumb">
+            <a href="../../"><i class="fas fa-house"></i> Trang chủ</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="../">Công nghệ</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Cài YouTube ReVanced</span>
+        </nav>
+
+        <div class="article-layout">
+
+            <!-- Left: Nội dung bài viết -->
+            <article class="article-body">
+
+                <!-- Article Header -->
+                <header class="article-header animate-up">
+                    <h1 class="article-title">
+                        Hướng Dẫn Cài YouTube ReVanced Không Root Bằng ReVanced Manager: Chặn Quảng Cáo, Phát Nền & Setup Chuẩn 2026 🚀
+                    </h1>
+
+                    <div class="article-meta">
+                        <span class="article-meta-item"><i class="fas fa-user"></i> Lê Anh Minh</span>
+                        <span class="article-meta-item"><i class="fas fa-calendar"></i> 22 tháng 12, 2026</span>
+                    </div>
+
+                    <div class="article-tags">
+                        <!-- Thẻ badge chuyên mục: badge-info (Tech) hoặc badge-success (Life) -->
+                        <span class="badge badge-info"><i class="fas fa-code"></i> Công nghệ</span>
+                        <span class="badge badge-primary">YouTube ReVanced</span>
+                        <span class="badge badge-primary">Android</span>
+                        <span class="badge badge-primary">Thủ thuật</span>
+                    </div>
+                </header>
+
+                <!-- Ảnh Banner Chính của bài viết (Hiển thị nổi bật) -->
+                <figure class="article-cover-wrapper animate-up">
+                    <img src="./images/banner-cover.jpg" 
+                         alt="Banner hướng dẫn cài YouTube ReVanced bằng ReVanced Manager" 
+                         class="article-cover-img" 
+                         loading="eager">
+                </figure>
+
+                <!-- ====================================================
+                     3. NỘI DUNG CHÍNH (FORM CHUẨN CỦA BLOG)
+                     ==================================================== -->
+                
+                <!-- Đoạn mở đầu thu hút độc giả -->
+                <p>
+                    Bạn muốn xem YouTube <strong>không quảng cáo</strong>, tắt màn hình vẫn phát nhạc, tự bỏ qua đoạn quảng cáo chèn trong video mà <strong>không cần root</strong> và không phải cài file APK trôi nổi đầy rủi ro? Cách chuẩn nhất hiện nay là tự patch YouTube gốc ngay trên máy bằng <strong>ReVanced Manager</strong> — đúng quy trình chính thức của dự án ReVanced.
+                </p>
+                <p>
+                    Bài này mình hướng dẫn từng bước từ cài Manager, GmsCore, patch YouTube, đăng nhập, cho đến <strong>setup cấu hình chuẩn</strong> và bộ preset mình đã xuất từ máy thật: Chung phổ biến, Nghe nhạc, Phim/Video x2 và Trẻ em.
+                </p>
+
+                <blockquote>
+                    💡 <b>Tóm tắt nhanh:</b> ReVanced <b>không phát hành sẵn</b> file YouTube đã patch. Bạn cài <b>ReVanced Manager 2.6.0</b> + <b>GmsCore</b> từ GitHub chính thức, Manager tự tải YouTube gốc bản đề xuất (khi viết bài là <b>20.40.45</b>, 62 bản vá), tự vá và cài thành app <b>YouTube ReVanced</b> riêng, chạy song song với YouTube gốc.
+                </blockquote>
+
+                <h2>1. Đọc Trước: Vì Sao Không Tải "YouTube ReVanced APK" Cài Luôn?</h2>
+                <p>
+                    File YouTube đã patch chứa mã của Google nên ReVanced không thể phát hành lại, đó là lý do dự án chỉ cung cấp công cụ patch. Mọi trang rao <b>"tải YouTube ReVanced APK cài luôn"</b> đều là bên thứ ba không chính thức: bạn không biết ai đã sửa gì trong file, và một app YouTube giả có thể đánh cắp tài khoản Google ngay khi bạn đăng nhập.
+                </p>
+                <p>
+                    Tự patch bằng Manager thì khác hẳn: file YouTube gốc lấy từ APKMirror, bản vá lấy từ ReVanced, quá trình vá diễn ra ngay trên máy của bạn. Chỉ tin hai nguồn chính thức sau:
+                </p>
+                <ul>
+                    <li><b>ReVanced Manager:</b> <a href="https://github.com/revanced/revanced-manager/releases/latest" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">github.com/revanced/revanced-manager</a> hoặc <a href="https://revanced.app/download" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">revanced.app/download</a></li>
+                    <li><b>GmsCore:</b> <a href="https://github.com/ReVanced/GmsCore/releases/latest" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">github.com/ReVanced/GmsCore</a></li>
+                </ul>
+                <p>
+                    Trang nào rao Manager bản "2.6.1" hay "3.x" là giả, vì bản ổn định mới nhất khi viết bài là <b>2.6.0</b>.
+                </p>
+
+                <h2>2. YouTube ReVanced Có Gì Hơn YouTube Gốc?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-name">Chặn Quảng Cáo Toàn Diện</div>
+                        <div class="feature-desc">Ẩn quảng cáo video, banner, thẻ quảng cáo ở trang chủ và tìm kiếm. Xem liền mạch như Premium.</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-name">SponsorBlock Tự Bỏ Qua</div>
+                        <div class="feature-desc">Tự nhảy qua đoạn quảng cáo chèn, intro, outro, nhắc đăng ký kênh nhờ dữ liệu cộng đồng SponsorBlock.</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-name">Phát Nền &amp; Hình Trong Hình</div>
+                        <div class="feature-desc">Tắt màn hình vẫn nghe nhạc, thu nhỏ video nổi trên app khác, đúng nhu cầu nghe nhạc và podcast.</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-name">Hiện Nút Dislike</div>
+                        <div class="feature-desc">Khôi phục số lượt không thích để đánh giá chất lượng video trước khi xem, kèm DeArrow chống thumbnail câu view.</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-name">Vuốt Chỉnh Sáng / Âm Lượng</div>
+                        <div class="feature-desc">Vuốt dọc hai bên màn hình chỉnh độ sáng và âm lượng, nhấn giữ để tua nhanh, thanh tua lớn dễ kéo.</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-name">Ẩn Shorts &amp; Tùy Biến Sâu</div>
+                        <div class="feature-desc">Ẩn Shorts, bình luận, thẻ cuối video; nhớ chất lượng và tốc độ phát; ép codec H.264 cho máy yếu.</div>
+                    </div>
+                </div>
+
+                <h2>3. Yêu Cầu Trước Khi Cài</h2>
+                <ul>
+                    <li><b>Android 8 trở lên</b>, máy ARM64 (hầu hết điện thoại hiện nay).</li>
+                    <li>Trống khoảng <b>1 GB</b> để tải file và patch.</li>
+                    <li>Pin trên <b>30%</b> hoặc cắm sạc: quá trình patch ăn CPU vài phút, máy yếu như realme C21Y mất khoảng 10 phút.</li>
+                    <li>Không cần root, không cần gỡ YouTube gốc, hai app chạy song song.</li>
+                </ul>
+
+                <!-- Vị trí Quảng Cáo Giữa Bài -->
+                <div class="ad-slot-container" data-slot="article-mid" style="margin: 2rem 0;"></div>
+
+                <h2>4. Hướng Dẫn Cài Đặt Từng Bước</h2>
+                <ol class="steps-list">
+                    <li>
+                        <div class="step-num"></div>
+                        <div>
+                            <strong style="color:#fff; font-size:0.98rem;">Cài ReVanced Manager</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; display:block; margin-top:0.25rem;">
+                                Vào <a href="https://github.com/revanced/revanced-manager/releases/latest" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">trang phát hành chính thức</a>, tải file <b>revanced-manager-2.6.0.apk</b> (khoảng 45 MB). Mở file, cho phép cài app từ nguồn này khi Android hỏi, rồi cài đặt.
+                            </span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num"></div>
+                        <div>
+                            <strong style="color:#fff; font-size:0.98rem;">Cài GmsCore để đăng nhập Google</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; display:block; margin-top:0.25rem;">
+                                Vào <a href="https://github.com/ReVanced/GmsCore/releases/latest" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">github.com/ReVanced/GmsCore</a>, tải bản <b>Default</b> (khoảng 101 MB). Chỉ máy Huawei không có dịch vụ Google mới tải bản có chữ <b>hw</b>. Nếu máy còn Vanced MicroG hoặc GmsCore cũ, gỡ hẳn bản cũ trước. GmsCore chạy song song với dịch vụ Google gốc, không thay thế nó.
+                            </span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num"></div>
+                        <div>
+                            <strong style="color:#fff; font-size:0.98rem;">Mở Manager và chọn YouTube</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; display:block; margin-top:0.25rem;">
+                                Lần đầu Manager hỏi quyền <b>Cài đặt ứng dụng không rõ nguồn gốc</b>, bấm <b>Cấp</b> và cho phép. Ở màn hình chọn ứng dụng, bấm <b>YouTube</b>. Manager tự hiện phiên bản được đề xuất mà bộ patch hỗ trợ tốt nhất (khi viết bài là <b>20.40.45</b>, 62 bản vá chọn sẵn). Giữ nguyên mặc định nếu chưa quen; máy không root <b>bắt buộc</b> có patch <b>GmsCore support</b>, patch này đã chọn sẵn. Bấm nút <b>Vá</b>.
+                            </span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num"></div>
+                        <div>
+                            <strong style="color:#fff; font-size:0.98rem;">Tải file YouTube gốc qua trình tải của Manager</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; display:block; margin-top:0.25rem;">
+                                Hộp thoại <b>APKMirror</b> hiện ra, bấm <b>Tiếp tục</b>. Gặp trang xác minh Cloudflare thì tích ô <b>Xác minh bạn là con người</b>. Chọn đúng kết quả <b>YouTube</b> kèm số phiên bản đề xuất, quảng cáo chen ngang thì bấm <b>Close</b>. Vào tab <b>DOWNLOAD</b>, chọn biến thể ghi <b>APK</b> và <b>nodpi</b> — tuyệt đối không chọn bản <b>BUNDLE</b> vì Manager không patch được dạng bundle. Bấm <b>DOWNLOAD APK</b> (khoảng 162 MB), Manager tự nhận file và bắt đầu vá.
+                            </span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num"></div>
+                        <div>
+                            <strong style="color:#fff; font-size:0.98rem;">Chờ vá xong và cài đặt</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; display:block; margin-top:0.25rem;">
+                                Quá trình vá gồm tải file, áp 62 bản vá, ghi và ký APK. Đừng tắt màn hình hay thoát app giữa chừng, tốt nhất cắm sạc. Vá xong bấm <b>Cài đặt</b>, xác nhận <b>CÀI ĐẶT</b>. Android có thể hiện cảnh báo Play Protect vì app tự ký: chọn <b>More details</b> rồi <b>Install anyway</b> nếu bạn chắc chắn đã làm đúng các bước trên. Cài xong sẽ có thêm app <b>YouTube ReVanced</b> riêng.
+                            </span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-num"></div>
+                        <div>
+                            <strong style="color:#fff; font-size:0.98rem;">Đăng nhập tài khoản Google</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; display:block; margin-top:0.25rem;">
+                                Mở YouTube ReVanced. Lần đầu app nhắc tắt tối ưu hóa pin cho GmsCore để đăng nhập ổn định, bấm <b>Tiếp tục</b> và cho phép nếu được hỏi. Bấm đăng nhập, app chuyển qua GmsCore để đăng nhập như bình thường. Kênh đăng ký, lịch sử xem và danh sách phát đồng bộ như YouTube gốc.
+                            </span>
+                        </div>
+                    </li>
+                </ol>
+                <p>
+                    Cách thủ công nếu trình tải tự động lỗi: vào <a href="https://www.apkmirror.com/apk/google-inc/youtube/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">apkmirror.com/apk/google-inc/youtube</a>, tải đúng phiên bản đề xuất, biến thể APK nodpi, rồi trong Manager chọn nguồn APK từ bộ nhớ và trỏ tới file đó.
+                </p>
+
+                <h2>5. Setup Cấu Hình Chuẩn Sau Khi Cài</h2>
+                <p>
+                    Cài xong mới là nửa đường, setup đúng thì trải nghiệm mới khác hẳn. Đây là bộ cấu hình mình đã xuất từ máy thật ngày 22/12/2026 trên YouTube ReVanced 20.40.45, gồm 4 preset cho từng nhu cầu:
+                </p>
+                <div class="glass-card" style="padding:1.15rem; overflow-x:auto; margin:1.5rem 0;">
+                    <table style="width:100%; border-collapse:collapse; font-size:0.9rem; text-align:left;">
+                        <thead>
+                            <tr style="border-bottom:1px solid var(--glass-border); color:var(--primary);">
+                                <th style="padding:0.85rem;">Preset</th>
+                                <th style="padding:0.85rem;">Phù hợp</th>
+                                <th style="padding:0.85rem;">Điểm chính</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                                <td style="padding:0.85rem; font-weight:600;">Chung phổ biến</td>
+                                <td style="padding:0.85rem;">Hầu hết mọi người</td>
+                                <td style="padding:0.85rem;" class="compare-row-good">Wi-Fi 720p, di động 480p, tốc độ 1x, cân bằng phim / nhạc / video</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                                <td style="padding:0.85rem; font-weight:600;">Nghe nhạc</td>
+                                <td style="padding:0.85rem;">Nghe nhạc, podcast, máy yếu</td>
+                                <td style="padding:0.85rem;" class="compare-row-good">Hạ hình Wi-Fi 360p, di động 240p cho nhẹ máy và đỡ tốn dữ liệu, tự bỏ đoạn không phải nhạc trong MV</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                                <td style="padding:0.85rem; font-weight:600;">Phim / Video x2</td>
+                                <td style="padding:0.85rem;">Xem phim, học nhanh</td>
+                                <td style="padding:0.85rem;" class="compare-row-good">Wi-Fi 1080p, di động 720p, tốc độ mặc định 2x; muốn đúng nhịp phim thì đổi về 1x trong trình phát</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.85rem; font-weight:600;">Trẻ em</td>
+                                <td style="padding:0.85rem;">Cho trẻ xem</td>
+                                <td style="padding:0.85rem;" class="compare-row-good">Ẩn Shorts khắp nơi, ẩn bình luận, thumbnail DeArrow chống câu view, bỏ qua quảng cáo chèn / intro / outro</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>
+                    Cả 4 preset đều có sẵn: chặn quảng cáo, SponsorBlock tự bỏ qua, hiện dislike, vuốt chỉnh sáng/âm lượng, nhấn giữ tua, thanh tua lớn, nhớ chất lượng và tốc độ, ép H.264, tắt HDR, ẩn thẻ cuối video và bài đăng cộng đồng, hiện nút chất lượng / tốc độ / lặp lại / truyền màn hình.
+                </p>
+                <h3>Cách nhập cấu hình</h3>
+                <ul>
+                    <li><b>Bước 1:</b> Mở YouTube ReVanced, vào <b>Bạn</b>, bấm bánh răng <b>Cài đặt</b>.</li>
+                    <li><b>Bước 2:</b> Vào <b>ReVanced → Thiết lập → Khác → Nhập hoặc Xuất</b>.</li>
+                    <li><b>Bước 3:</b> Xóa nội dung cũ trong ô, dán toàn bộ nội dung file JSON của preset, bấm <b>Nhập</b>.</li>
+                    <li><b>Bước 4:</b> Khởi động lại ứng dụng nếu được yêu cầu.</li>
+                </ul>
+                <h3>Cài đặt gốc YouTube cần bật thêm</h3>
+                <p>Một số tính năng nằm ở cài đặt gốc của YouTube, không nằm trong file cấu hình:</p>
+                <ul>
+                    <li><b>Phát nền:</b> Cài đặt → Nền → Phát trong nền → Luôn bật.</li>
+                    <li><b>Hình trong hình:</b> Cài đặt → Phát → bật Hình trong hình.</li>
+                    <li><b>Chất lượng Wi-Fi:</b> Cài đặt → Lựa chọn ưu tiên về chất lượng video → Chất lượng hình ảnh cao hơn.</li>
+                    <li><b>Trẻ em:</b> bật Chế độ hạn chế trong Cài đặt → Chung, tắt Tự động phát trong Cài đặt → Phát. Cấu hình chỉ cắt hiển thị, không thay thế kiểm soát của phụ huynh; trẻ nhỏ nên dùng YouTube Kids hoặc tài khoản giám sát.</li>
+                </ul>
+
+                <h2>6. Cập Nhật Về Sau &amp; Mẹo Keystore</h2>
+                <p>
+                    YouTube ReVanced không tự cập nhật qua Play Store. Khi muốn lên bản mới: mở Manager xem phiên bản YouTube đề xuất mới, tải file gốc đúng phiên bản đó, patch lại như bước 4–5 rồi cài đè lên bản cũ. Manager và GmsCore cũng cập nhật từ hai trang GitHub ở trên khi có bản mới.
+                </p>
+                <blockquote>
+                    ⚠️ <b>Mẹo quan trọng:</b> Trong Manager có mục xuất <b>keystore</b> (Settings → Import &amp; export). Hãy xuất và lưu file này lại. Đổi máy hoặc cài lại Manager mà dùng cùng keystore thì cài đè giữ nguyên dữ liệu; khác keystore sẽ phải gỡ app cũ trước.
+                </blockquote>
+
+                <h2>7. Lỗi Thường Gặp &amp; Cách Xử Lý</h2>
+                <ul>
+                    <li><b>Patch báo lỗi / app mở lên văng:</b> gần như luôn do sai phiên bản YouTube. Làm lại với đúng phiên bản Manager đề xuất và bản APK nodpi, không phải BUNDLE.</li>
+                    <li><b>Mở app báo thiếu GmsCore:</b> chưa cài GmsCore, hoặc cài nhầm bản Huawei. Cài đúng bản Default.</li>
+                    <li><b>Không đăng nhập được:</b> gỡ GmsCore cũ (Vanced MicroG) nếu còn, cài lại GmsCore mới nhất rồi đăng nhập lại.</li>
+                    <li><b>Xem video bị đứng vòng tròn tải:</b> cập nhật GmsCore lên bản mới nhất và patch lại với bộ patch mới nhất trong Manager.</li>
+                    <li><b>Play Protect chặn cài:</b> cảnh báo mặc định với app tự ký. Chỉ bỏ qua khi file lấy từ đúng nguồn chính thức trong bài này.</li>
+                </ul>
+
+                <h2>8. Lưu Ý Trước Khi Dùng</h2>
+                <p>
+                    YouTube đã patch vi phạm điều khoản sử dụng của YouTube. Rủi ro bị Google hạn chế tài khoản là thấp nhưng không bằng không; nếu tài khoản chính rất quan trọng, hãy cân nhắc dùng tài khoản phụ. Tuyệt đối không đăng nhập tài khoản Google vào bất kỳ bản YouTube prebuilt tải từ trang lạ nào. Muốn gỡ bỏ thì gỡ YouTube ReVanced, GmsCore và Manager như app thường, máy trở lại nguyên trạng.
+                </p>
+
+                <h2>9. Tổng Kết</h2>
+                <p>
+                    Chỉ cần Manager + GmsCore chính thức và khoảng 10 phút patch, bạn đã có YouTube không quảng cáo, phát nền, SponsorBlock và tùy biến sâu mà không cần root. Nhớ nguyên tắc vàng: <b>không cài prebuilt trôi nổi, chỉ tự patch bằng ReVanced Manager</b>. Chúc bạn xem video ngon lành, và đừng quên lưu keystore cho lần cập nhật sau!
+                </p>
+
+                <!-- Vị trí Quảng Cáo Cuối Bài -->
+                <div class="ad-slot-container" data-slot="article-bottom" style="margin: 2rem 0;"></div>
+
+                <hr>
+
+                <!-- ====================================================
+                     4. ĐIỀU HƯỚNG BÀI VIẾT (Tự động cập nhật bởi build-blog.js)
+                     ==================================================== -->
+                <div class="post-nav animate-up">
+                    <a href="../../" class="post-nav-card next">
+                        <span class="post-nav-label">Khám phá thêm <i class="fas fa-house"></i></span>
+                        <span class="post-nav-title">Về trang chủ Blog xem bài viết mới</span>
+                    </a>
+                </div>
+
+                <!-- ====================================================
+                     5. BÌNH LUẬN & THẢO LUẬN (Tự động nạp Giscus GitHub)
+                     ==================================================== -->
+                <div class="article-comments-section" style="margin-top: 3rem;">
+                    <h3 style="font-size:1.15rem; color:#fff; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                        <i class="fas fa-comments" style="color:var(--primary);"></i> Bình luận & Thảo luận
+                    </h3>
+                    <div id="comments"></div>
+                </div>
+
+            </article>
+
+            <!-- Right: Sticky Sidebar (Tự động tạo Mục lục TOC & Thẻ tác giả) -->
+            <aside class="article-sidebar">
+
+                <!-- Table of Contents (Tự động lấy từ các thẻ h2, h3) -->
+                <div class="glass-card toc-card" id="toc-card">
+                    <div class="toc-title">
+                        <i class="fas fa-list-ul"></i> Mục lục bài viết
+                    </div>
+                    <ul class="toc-list" id="toc-list">
+                        <!-- Tự động tạo bởi assets/js/core.js -->
+                    </ul>
+                </div>
+
+                <!-- Thẻ thông tin tác giả (Cyberpunk Glass Author Card) -->
+                <div class="glass-card author-card">
+                    <div class="author-card-glow"></div>
+                    <div class="author-avatar-wrapper">
+                        <div class="author-avatar-halo"></div>
+                        <img src="../../assets/images/avatar.gif" alt="Lê Anh Minh" class="author-avatar" onerror="this.src='https://ui-avatars.com/api/?name=Le+Anh+Minh&background=a855f7&color=fff&size=128'">
+                        <span class="author-online-dot" title="Đang trực tuyến"></span>
+                    </div>
+                    <h3 class="author-name">
+                        Lê Anh Minh
+                        <i class="fas fa-circle-check author-verified-badge" title="Tác giả chính thức"></i>
+                    </h3>
+                    <div class="author-role-badge">
+                        <i class="fas fa-terminal"></i> Full-Stack & System Lead
+                    </div>
+                    <div class="author-tech-chips">
+                        <span class="author-tech-chip">Laravel</span>
+                        <span class="author-tech-chip">Vue/React</span>
+                        <span class="author-tech-chip">DevOps</span>
+                    </div>
+                    <p class="author-bio">
+                        Chia sẻ kiến thức lập trình Laravel, tối ưu hóa hệ thống và các thủ thuật công nghệ thực chiến hữu ích.
+                    </p>
+                    <div class="author-socials">
+                        <a href="https://github.com/leanhminh2104" target="_blank" rel="noopener noreferrer" class="author-social-btn github" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://facebook.com/leanhminh2104" target="_blank" rel="noopener noreferrer" class="author-social-btn facebook" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="mailto:contact@leanhminh.dev" class="author-social-btn email" title="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <a href="https://github.com/leanhminh2104" target="_blank" rel="noopener noreferrer" class="author-cta-btn">
+                        <i class="fab fa-github"></i> Theo dõi trên GitHub
+                    </a>
+                </div>
+
+                <!-- Sponsored / Affiliate Deal Sidebar (Shopee / TikTok Hot Deal) -->
+                <div id="sidebar-ad-slot" style="margin-top: 1.5rem;"></div>
+
+            </aside>
+
+        </div><!-- /article-layout -->
+
+    </div><!-- /blog-container -->
+</main>
+
+<!-- Chân trang & Mobile Bottom Dock (Tự động tạo bởi components.js) -->
+<div id="site-footer"></div>
+<div id="site-bottom-dock"></div>
+
+<!-- Core & Components Scripts -->
+<script src="../../assets/js/blog-data.js?v=20261222f"></script>
+<script src="../../assets/js/components.js?v=20261222f"></script>
+<script src="../../assets/js/core.js?v=20261012"></script>
+</body>
+</html>
