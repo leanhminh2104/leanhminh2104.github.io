@@ -4595,9 +4595,9 @@ svg,
 .platform-tiktok .ad-popup-card,
 .platform-shopee .ad-popup-card {
     max-width: 460px;
-    background: linear-gradient(160deg, rgba(30, 20, 52, 0.96) 0%, rgba(13, 10, 26, 0.97) 100%);
+    background: #12101d;
     border: 1px solid var(--glass-border-inner);
-    border-radius: var(--radius-lg);
+    border-radius: 6px;
     box-shadow: var(--glass-shadow);
     padding: 1.25rem 1.3rem;
 }
@@ -4612,7 +4612,7 @@ svg,
     text-transform: none;
     letter-spacing: 0;
     padding: 0.22rem 0.65rem;
-    border-radius: var(--radius-full);
+    border-radius: 4px;
     background: var(--glass-bg-3);
     border: 1px solid var(--glass-border-inner);
     color: var(--primary-light);
@@ -4620,7 +4620,7 @@ svg,
 .ad-popup-badge::before { content: "// "; color: var(--primary-hover); }
 .ad-popup-close-btn {
     width: 34px; height: 34px;
-    border-radius: 50%;
+    border-radius: 6px;
     background: var(--glass-bg-2);
     border: 1px solid var(--glass-border);
     color: var(--text-dim);
@@ -4630,7 +4630,7 @@ svg,
 .ad-popup-body { gap: 0.9rem; margin-bottom: 1.05rem; }
 .ad-popup-icon-wrap, .ad-popup-thumb {
     width: 48px; height: 48px;
-    border-radius: var(--radius-md);
+    border-radius: 6px;
     background: var(--glass-bg-3);
     border: 1px solid var(--glass-border);
     font-size: 1.35rem;
@@ -4653,7 +4653,7 @@ svg,
     font-size: 0.94rem;
     font-weight: 700;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: var(--radius-full);
+    border-radius: 4px;
     box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
 }
 .ad-popup-cta-btn:hover,
@@ -4670,7 +4670,7 @@ svg,
 .blog-ad-card.platform-adsense {
     background: var(--glass-bg-2) !important;
     border: 1px solid var(--glass-border);
-    border-radius: var(--radius-lg);
+    border-radius: 6px;
     box-shadow: var(--glass-shadow);
     padding: 1.1rem 1.2rem;
 }
@@ -4692,9 +4692,9 @@ svg,
     font-size: 0.65rem; font-weight: 600;
     text-transform: none; letter-spacing: 0;
     background: var(--glass-bg-3); border: 1px solid var(--glass-border); color: var(--primary-light);
-    border-radius: var(--radius-full);
+    border-radius: 4px;
 }
-.ad-card-icon { width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--glass-bg-3); border: 1px solid var(--glass-border); font-size: 1.35rem; }
+.ad-card-icon { width: 48px; height: 48px; border-radius: 6px; background: var(--glass-bg-3); border: 1px solid var(--glass-border); font-size: 1.35rem; }
 .ad-card-title { font-size: 0.96rem; color: var(--text-main); }
 .ad-card-desc { color: var(--text-muted); }
 .ad-price-sale, .blog-ad-card.platform-tiktok .ad-price-sale, .blog-ad-card.platform-shopee .ad-price-sale {
@@ -4711,7 +4711,7 @@ svg,
     font-size: 0.86rem; font-weight: 700;
     padding: 0.55rem 1.05rem;
     border: 1px solid rgba(255, 255, 255, 0.18) !important;
-    border-radius: var(--radius-full) !important;
+    border-radius: 6px !important;
     box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35) !important;
     text-shadow: none !important;
 }
@@ -4725,7 +4725,7 @@ svg,
     transform: none;
 }
 @media (max-width: 480px) {
-    .ad-popup-card { padding: 1.1rem; border-radius: var(--radius-lg); }
+    .ad-popup-card { padding: 1.1rem; border-radius: 6px; }
     .ad-popup-icon-wrap, .ad-popup-thumb { width: 44px; height: 44px; font-size: 1.2rem; }
     .ad-popup-title { font-size: 0.97rem; }
     .ad-popup-desc { font-size: 0.83rem; }
