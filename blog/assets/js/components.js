@@ -1037,12 +1037,9 @@
 
                 modal.innerHTML = `
                     <div class="ad-popup-card animate-popup">
-                        <div class="ad-popup-glow"></div>
-                        
                         <div class="ad-popup-header">
                             <div class="ad-popup-badges">
                                 <span class="ad-popup-badge ${platform}">${banner.badge || defaultBadge}</span>
-                                <span class="ad-popup-live-indicator"><span class="live-dot"></span> Sản phẩm nổi bật</span>
                             </div>
                             <button type="button" class="ad-popup-close-btn" id="ad-popup-close-btn" aria-label="Đóng quảng cáo">
                                 <i class="fas fa-xmark"></i>
@@ -1063,9 +1060,6 @@
                                 <span>${banner.ctaText || defaultCta}</span>
                                 <i class="fas fa-arrow-up-right-from-square"></i>
                             </a>
-                            <button type="button" class="ad-popup-dismiss-text" id="ad-popup-dismiss-btn">
-                                Bỏ qua
-                            </button>
                             <p class="ad-popup-disclosure">Quảng cáo tiếp thị liên kết · Blog có thể nhận hoa hồng khi bạn mua qua link này, giá bạn trả không đổi.</p>
                         </div>
                     </div>

@@ -4586,3 +4586,147 @@ svg,
     .features-grid { grid-template-columns: 1fr; }
 }
 
+
+/* ==========================================================================
+   ADS MINIMAL CODE STYLE (đồng bộ vibe code, phẳng, không glow/gradient)
+   ========================================================================== */
+.blog-ad-popup-backdrop { background: rgba(1, 4, 9, 0.72); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ad-popup-card,
+.platform-tiktok .ad-popup-card,
+.platform-shopee .ad-popup-card {
+    max-width: 440px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(1, 4, 9, 0.6);
+    padding: 1.1rem 1.15rem;
+}
+.ad-popup-glow { display: none; }
+.ad-popup-header { margin-bottom: 0.85rem; }
+.ad-popup-badge,
+.ad-popup-badge.tiktok,
+.ad-popup-badge.shopee {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    color: #8b949e;
+}
+.ad-popup-badge::before { content: "// "; color: #58a6ff; }
+.ad-popup-close-btn {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #8b949e;
+    font-size: 0.9rem;
+}
+.ad-popup-close-btn:hover { background: #161b22; border-color: #30363d; color: #f0f6fc; transform: none; }
+.ad-popup-body { gap: 0.85rem; margin-bottom: 1rem; }
+.ad-popup-icon-wrap, .ad-popup-thumb {
+    width: 44px; height: 44px;
+    border-radius: 6px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    font-size: 1.25rem;
+}
+.ad-popup-title { font-size: 1rem; font-weight: 650; color: #f0f6fc; line-height: 1.4; }
+.ad-popup-desc { font-size: 0.85rem; color: #8b949e; line-height: 1.55; }
+.ad-popup-price, .platform-tiktok .ad-popup-price, .platform-shopee .ad-popup-price {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.05rem; font-weight: 700; color: #3fb950;
+}
+.ad-popup-old-price { color: #6e7681; }
+.ad-popup-discount { background: transparent; border: 1px solid #30363d; color: #f85149; border-radius: 4px; }
+.ad-popup-actions { gap: 0.6rem; }
+.ad-popup-cta-btn,
+.platform-tiktok .ad-popup-cta-btn,
+.platform-shopee .ad-popup-cta-btn {
+    padding: 0.65rem 1rem;
+    background: #238636;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 650;
+    border: 1px solid rgba(240, 246, 252, 0.1);
+    border-radius: 6px;
+    box-shadow: none;
+}
+.ad-popup-cta-btn:hover,
+.platform-tiktok .ad-popup-cta-btn:hover,
+.platform-shopee .ad-popup-cta-btn:hover { background: #2ea043; box-shadow: none; transform: none; }
+.ad-popup-disclosure, .ad-card-disclosure { color: #6e7681; font-size: 0.68rem; }
+.animate-popup { animation: none; }
+
+.blog-ad-card,
+.blog-ad-card.platform-tiktok,
+.blog-ad-card.platform-shopee,
+.blog-ad-card.platform-sponsor,
+.blog-ad-card.platform-recommend,
+.blog-ad-card.platform-adsense {
+    background: #0d1117 !important;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 1rem 1.1rem;
+}
+.blog-ad-card:hover,
+.blog-ad-card.platform-tiktok:hover,
+.blog-ad-card.platform-shopee:hover,
+.blog-ad-card.platform-sponsor:hover,
+.blog-ad-card.platform-recommend:hover {
+    border-color: #484f58;
+    box-shadow: none;
+    transform: none;
+}
+.ad-card-badge,
+.blog-ad-card.platform-tiktok .ad-card-badge,
+.blog-ad-card.platform-shopee .ad-card-badge,
+.blog-ad-card.platform-sponsor .ad-card-badge,
+.blog-ad-card.platform-recommend .ad-card-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.65rem; font-weight: 600;
+    text-transform: none; letter-spacing: 0;
+    background: #161b22; border: 1px solid #30363d; color: #8b949e;
+    border-radius: 4px;
+}
+.ad-card-icon { width: 44px; height: 44px; border-radius: 6px; background: #161b22; border: 1px solid #30363d; font-size: 1.25rem; }
+.ad-card-title { font-size: 0.95rem; color: #f0f6fc; }
+.ad-card-desc { color: #8b949e; }
+.ad-price-sale, .blog-ad-card.platform-tiktok .ad-price-sale, .blog-ad-card.platform-shopee .ad-price-sale {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #3fb950; font-size: 1rem;
+}
+.ad-card-cta,
+.blog-ad-card.platform-tiktok .ad-card-cta,
+.blog-ad-card.platform-shopee .ad-card-cta,
+.blog-ad-card.platform-sponsor .ad-card-cta,
+.blog-ad-card.platform-recommend .ad-card-cta {
+    background: #238636 !important;
+    color: #ffffff !important;
+    font-size: 0.85rem; font-weight: 650;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid rgba(240, 246, 252, 0.1) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+.ad-card-cta:hover,
+.blog-ad-card.platform-tiktok .ad-card-cta:hover,
+.blog-ad-card.platform-shopee .ad-card-cta:hover,
+.blog-ad-card.platform-sponsor .ad-card-cta:hover,
+.blog-ad-card.platform-recommend .ad-card-cta:hover {
+    background: #2ea043 !important;
+    box-shadow: none !important;
+    transform: none;
+}
+@media (max-width: 480px) {
+    .ad-popup-card { padding: 1rem; border-radius: 8px; }
+    .ad-popup-icon-wrap, .ad-popup-thumb { width: 40px; height: 40px; font-size: 1.1rem; }
+    .ad-popup-title { font-size: 0.95rem; }
+    .ad-popup-desc { font-size: 0.82rem; }
+}
